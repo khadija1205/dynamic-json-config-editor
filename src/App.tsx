@@ -4,16 +4,6 @@ import { updateByPath } from './utils/updateByPath';
 import type { JSONObject, JSONValue } from './types';
 import './App.css';
 
-const initialConfig: JSONObject = {
-    cittaAgent: {
-        dataBucket: {
-            bucketName: 'alpha.tenant.data',
-            enabled: true
-        }
-    },
-    replicas: [1, 2, 3]
-};
-
 function App() {
     const [config, setConfig] = useState<JSONObject | null>(null);
 
