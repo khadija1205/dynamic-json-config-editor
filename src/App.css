@@ -1,0 +1,80 @@
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+    background: #6b6464;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    padding: 24px;
+    background: rgb(122, 120, 120);
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.node {
+    margin-left: 16px;
+    border-left: 2px solid #e5e7eb;
+    padding-left: 12px;
+    margin-top: 8px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+}
+
+.key {
+    min-width: 180px;
+    font-weight: 600;
+}
+
+input[type='text'],
+input[type='number'] {
+    padding: 4px 6px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 8px 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+pre {
+    margin-top: 16px;
+    background: #f3f4f6;
+    padding: 12px;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.header {
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.path {
+    font-size: 11px;
+    color: #9ca3af;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 240px;
+    opacity: 0;
+}
+
+.row:hover .path {
+    opacity: 1;
+}

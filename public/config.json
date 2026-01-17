@@ -1,0 +1,91 @@
+{
+    "app": {
+        "name": "Citta Platform",
+        "environment": "production",
+        "version": "1.4.2"
+    },
+
+    "featureFlags": {
+        "enableNewUI": true,
+        "useAsyncProcessing": false,
+        "betaUsers": ["user_101", "user_205", "user_342"]
+    },
+
+    "service": {
+        "enabled": true,
+        "timeoutSeconds": 45,
+        "retryPolicy": {
+            "maxRetries": 3,
+            "backoff": {
+                "strategy": "exponential",
+                "initialDelayMs": 200,
+                "maxDelayMs": 5000
+            }
+        }
+    },
+
+    "infrastructure": {
+        "region": "us-east-1",
+        "availabilityZones": ["us-east-1a", "us-east-1b"],
+        "autoscaling": {
+            "enabled": true,
+            "minReplicas": 2,
+            "maxReplicas": 10,
+            "cpuThresholdPercent": 70
+        }
+    },
+
+    "dataSources": [
+        {
+            "name": "primary-db",
+            "type": "postgres",
+            "connection": {
+                "host": "db.prod.internal",
+                "port": 5432,
+                "credentials": {
+                    "username": "app_user",
+                    "password": "****"
+                }
+            }
+        },
+        {
+            "name": "cache",
+            "type": "redis",
+            "connection": {
+                "host": "redis.prod.internal",
+                "port": 6379,
+                "ttlSeconds": 600
+            }
+        }
+    ],
+
+    "pipelines": {
+        "ingestion": {
+            "enabled": true,
+            "batchSize": 500,
+            "schedule": {
+                "cron": "0 */5 * * *",
+                "timezone": "UTC"
+            }
+        },
+        "processing": {
+            "enabled": true,
+            "workers": 4,
+            "resources": {
+                "cpu": "2vCPU",
+                "memory": "4Gi"
+            }
+        }
+    },
+
+    "alerts": {
+        "email": {
+            "enabled": true,
+            "recipients": ["ops@company.com", "alerts@company.com"]
+        },
+        "slack": {
+            "enabled": true,
+            "channel": "#prod-alerts"
+        }
+    }
+}
